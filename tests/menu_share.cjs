@@ -100,6 +100,6 @@ async function run(browser, width) {
   console.log(width,'weekly and daily sharing, read-only snapshot, copy, invalid link and storage isolation passed');
 }
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome',headless:true});
+  const browser=await chromium.launch({headless:true});
   try {for(const width of [320,390,1440])await run(browser,width)} finally {await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

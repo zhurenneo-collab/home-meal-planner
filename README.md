@@ -87,3 +87,10 @@
 - 这不能解决网络本身无法连接 GitHub Pages 的问题，也尚未验证真实 iPhone 网络。
 
 本次已运行 `python3 tests/loading_smoke.py`：JS 启动、100 份五日及 100 份二十日菜单规则、状态往返校验、图片引用和页面体积检查通过。测试使用 macOS JavaScriptCore 和模拟 DOM，不等于真实浏览器或线上验收。
+
+浏览器回归可运行：
+
+- `npm install`
+- `npx playwright install chromium`
+- `npm run test:sharing`
+- `npm run test:orders`

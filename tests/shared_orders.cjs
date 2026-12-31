@@ -47,6 +47,27 @@ async function run(browser) {
   }
   const A=await member('member-A'), B=await member('member-B');
   const friday=await A.page.evaluate(()=>MealPlanner.current.days[4].date);
+  assert.equal(await A.page.evaluate(()=>MealPlanner.acceptOrder({
+    note:'无效日期',
+    requestedDate:'2026-99-99',
+    items:[{dishId:'m001',quantity:1}]
+  })),false);
+  assert.equal(await A.page.evaluate(()=>MealPlanner.acceptOrder({
+    note:'无效历日',
+    requestedDate:'2026-02-30',
+    items:[{dishId:'m001',quantity:1}]
+  })),false);
+  assert.equal(await A.page.evaluate(()=>{
+    const payload=JSON.parse(MealPlanner.exportData());
+    payload.orders=[{
+      id:'order-invalid-date',
+      createdAt:new Date().toISOString(),
+      requestedDate:'2026-02-30',
+      note:'',
+      items:[{dishId:'m001',quantity:1}]
+    }];
+    try{MealPlanner.validateImportedPayload(payload);return false}catch(error){return true}
+  }),true);
   const order=(d,note,dishId,date=friday)=>d.page.evaluate(({note,dishId,date})=>
     MealPlanner.acceptOrder({note,requestedDate:date,items:[{dishId,quantity:2}]}),{note,dishId,date});
   const sync=d=>d.page.evaluate(()=>MealPlanner.syncNow());
@@ -101,6 +122,6 @@ async function run(browser) {
   console.log('PASS concurrent writes, independent orders, offline restart, retry, same-order conflict, deletion and daily groceries');
 }
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome',headless:true});
+  const browser=await chromium.launch({headless:true});
   try { await run(browser); } finally { await browser.close(); }
 })().catch(e=>{console.error(e); process.exitCode=1});
