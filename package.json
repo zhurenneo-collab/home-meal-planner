@@ -1,0 +1,11 @@
+{
+  "name": "home-meal-planner",
+  "private": true,
+  "scripts": {
+    "test:sharing": "node tests/menu_share.cjs",
+    "test:orders": "node tests/shared_orders.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
